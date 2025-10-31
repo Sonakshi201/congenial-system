@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Echelon Dev Society</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto:wght@300;500&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: linear-gradient(135deg, #18181b 0%, #27121b 50%, #1a0f1f 100%);
+      color: white;
+      font-family: 'Roboto', sans-serif;
+      overflow-x: hidden;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(24, 24, 27, 0.8);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      backdrop-filter: blur(10px);
+      z-index: 100;
+      border-bottom: 1px solid rgba(249, 115, 22, 0.2);
+    }
+
+    header h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.5rem;
+      background: linear-gradient(90deg, #f97316, #ec4899, #a855f7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: 2px;
+    }
+
+    nav a {
+      color: #fff;
+      margin-left: 1.5rem;
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    nav a:hover {
+      color: #f97316;
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #f97316, #ec4899);
+      transition: width 0.3s ease;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    section {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      text-align: center;
+      padding: 2rem;
+      position: relative;
+    }
+
+    section::before {
+      content: '';
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      filter: blur(100px);
+      opacity: 0.15;
+      z-index: -1;
+    }
+
+    #home::before {
+      background: radial-gradient(circle, #f97316, #ec4899);
+      top: 20%;
+      right: 10%;
+    }
+
+    #about::before {
+      background: radial-gradient(circle, #ec4899, #a855f7);
+      bottom: 20%;
+      left: 10%;
+    }
+
+    #projects::before {
+      background: radial-gradient(circle, #a855f7, #f97316);
+      top: 30%;
+      left: 20%;
+    }
+
+    #home h2 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 3.5rem;
+      background: linear-gradient(135deg, #f97316, #ec4899, #a855f7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: glow 2s ease-in-out infinite alternate;
+      margin-bottom: 1rem;
+      font-weight: 700;
+    }
+
+    .hero-subline {
+      font-size: 1.8rem;
+      font-weight: 500;
+      color: #f97316;
+      margin-bottom: 1.5rem;
+      letter-spacing: 1px;
+    }
+
+    .hero-mission {
+      font-size: 1.2rem;
+      max-width: 750px;
+      line-height: 1.8;
+      color: #e5e5e5;
+      margin-bottom: 2rem;
+    }
+
+    .cta-buttons {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    @keyframes glow {
+      from { 
+        filter: drop-shadow(0 0 10px rgba(249, 115, 22, 0.5));
+      }
+      to { 
+        filter: drop-shadow(0 0 25px rgba(236, 72, 153, 0.8));
+      }
+    }
+
+    section h2 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 2.5rem;
+      background: linear-gradient(135deg, #f97316, #ec4899);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 1.5rem;
+    }
+
+    section p {
+      font-size: 1.2rem;
+      max-width: 700px;
+      line-height: 1.8;
+      color: #e5e5e5;
+    }
+
+    .scroll-animate {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 1s ease-out;
+    }
+
+    .scroll-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .btn {
+      margin-top: 0;
+      padding: 1rem 2.5rem;
+      border: 2px solid #f97316;
+      color: #fff;
+      text-transform: uppercase;
+      background: linear-gradient(135deg, rgba(249, 115, 22, 0.1), rgba(236, 72, 153, 0.1));
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: bold;
+      letter-spacing: 1px;
+      position: relative;
+      overflow: hidden;
+      font-size: 0.95rem;
+    }
+
+    .btn-primary {
+      border-color: #f97316;
+      background: linear-gradient(135deg, #f97316, #ec4899);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #ea580c, #db2777);
+      box-shadow: 0 0 30px rgba(249, 115, 22, 0.6), 0 0 50px rgba(236, 72, 153, 0.4);
+      transform: translateY(-3px);
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      background: rgba(24, 24, 27, 0.8);
+      border-top: 1px solid rgba(249, 115, 22, 0.2);
+    }
+
+    footer p {
+      color: #a0a0a0;
+      font-size: 0.9rem;
+    }
+
+    /* TEAM SECTION */
+    #team {
+      background: linear-gradient(135deg, #1a0f1f, #27121b);
+      padding: 5rem 2rem;
+    }
+
+    .team-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 3rem;
+      flex-wrap: wrap;
+      margin-top: 2rem;
+    }
+
+    .team-member {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      transition: transform 0.4s ease;
+    }
+
+    .team-member:hover {
+      transform: translateY(-10px);
+    }
+
+    .team-photo {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #f97316, #ec4899, #a855f7);
+      opacity: 0.9;
+      margin-bottom: 1rem;
+      border: 3px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .team-name {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.2rem;
+      color: #fff;
+    }
+
+    @media (max-width: 768px) {
+      .team-container {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Echelon Dev Society</h1>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#team">Team</a>
+      <a href="#join">Join</a>
+    </nav>
+  </header>
+
+  <section id="home">
+    <h2 class="scroll-animate">Echelon Dev Society</h2>
+    <p class="hero-subline scroll-animate">Where innovators build, connect & lead.</p>
+    <p class="hero-mission scroll-animate">A student community fostering collaboration, learning, and real-world tech challenges.</p>
+    <div class="cta-buttons scroll-animate">
+      <button class="btn btn-primary">Join Now</button>
+      <button class="btn btn-secondary">Apply for Membership</button>
+    </div>
+  </section>
+
+  <section id="about">
+    <h2 class="scroll-animate">About Echelon</h2>
+    <p class="scroll-animate">Echelon Dev Society is a student-driven community passionate about technology, design, and innovation. We believe in learning through doing and transforming ideas into impactful realities.</p>
+  </section>
+
+  <section id="projects">
+    <h2 class="scroll-animate">Our Projects</h2>
+    <p class="scroll-animate">From AI and Web3 to open-source initiatives, our members push boundaries and create real-world impact through tech.</p>
+  </section>
+
+  <!-- TEAM SECTION -->
+  <section id="team">
+    <h2 class="scroll-animate">Core Team</h2>
+    <div class="team-container">
+      <div class="team-member scroll-animate">
+        <div class="team-photo"></div>
+        <p class="team-name">Atharva Raj Thakur</p>
+      </div>
+      <div class="team-member scroll-animate">
+        <div class="team-photo"></div>
+        <p class="team-name">Tapan Porwal</p>
+      </div>
+      <div class="team-member scroll-animate">
+        <div class="team-photo"></div>
+        <p class="team-name">Anish Sarkar</p>
+      </div>
+      <div class="team-member scroll-animate">
+        <div class="team-photo"></div>
+        <p class="team-name">Tanishka Bhagat</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="join">
+    <h2 class="scroll-animate">Become a Member</h2>
+    <p class="scroll-animate">Ready to challenge yourself and innovate with a passionate community? Join us and be part of the change.</p>
+    <button class="btn scroll-animate">Apply Now</button>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Echelon Dev Society | Built by Members for Innovators</p>
+  </footer>
+
+  <script>
+    const elements = document.querySelectorAll('.scroll-animate');
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('scroll-visible');
+        }
+      });
+    }, { threshold: 0.2 });
+
+    elements.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
